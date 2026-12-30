@@ -43,6 +43,11 @@
 - **保存の上限** — 未送信の記録行が 8 MiB に達すると記録を終了します。長時間記録で同じ分割データの送信に3回失敗すると、未送信分のローカル保存を試みます。すでに送った部分はそのローカル記録に含まれません。
 - **書き換えの確認** — タイトル `Mario&Wario` と対象2か所の前後のバイト列を照合し、設定を変えたときだけ各機能につき1バイトを書き込みます。約2秒を過ぎても反映を確認できなければ警告します。`on_unload()` は記録の保存を試みますが、ゲームデータを元に戻す処理は行いません。
 
+## 免責事項
+
+- 本プロジェクトの成果物は現状のまま提供されます。ご自身の責任でご利用ください。利用により生じたいかなる損害や不利益についても、法令で認められる範囲で、作者は一切の責任を負わず、補償も行いません。
+- 十分なテストを行っていないため、不具合が残っている可能性があります。不具合をご報告いただいても、返信・調査・修正などの対応ができない場合があります。
+
 ---
 
 # English
@@ -89,3 +94,8 @@ Local recordings go into sni-lua's [per-script JSON store](https://github.com/te
 - **Research capture** — The `MW1` format records samples, snapshots or changes per watch, and event markers. Preset 1 focuses on movement and input. Presets 2 and 3 add coverage of the first 16 KiB and all 128 KiB of WRAM respectively. Preset 3 reads the first 16 KiB and cycles through the rest in 4 KiB groups. The resulting data can span multiple game frames. Save and reload the script when reducing coverage.
 - **Limits** — Capture ends when queued log lines reach 8 MiB. In long-run mode, three failed attempts to send the same part trigger a local save attempt for the remaining data. Previously acknowledged parts are excluded from this local copy.
 - **Write verification** — The script checks the title `Mario&Wario` and both surrounding byte sequences. A setting change writes one byte per affected option. The script warns if it cannot verify the change after about two seconds. `on_unload()` tries to save an active capture and leaves the loaded game data untouched.
+
+## Disclaimer
+
+- This project is provided “as is”. Use it at your own risk. To the extent permitted by applicable law, the author accepts no liability and provides no compensation for any damage, loss or other adverse consequences arising from its use.
+- Testing has been limited, and bugs may remain. The author may be unable to respond to bug reports, investigate issues or provide fixes.
